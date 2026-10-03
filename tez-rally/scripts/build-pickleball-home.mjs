@@ -8,10 +8,17 @@ const root = new URL('../', import.meta.url);
 const shell = await readFile(new URL('src/home-shell.html', root), 'utf8');
 const desk = await readFile(new URL('desk/index.html', root), 'utf8');
 const legacyAnchors = [...desk.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+const homeMarkup = renderPickleballHome({
+  brand: 'rally', assetBase: '/images/pickleball-home',
+  rallyUrl: 'https://tez-rally.pages.dev', pointcastUrl: 'https://pointcast.xyz',
+});
+// Host-only discovery keeps the reviewed v1 shared renderer and its mirror
+// byte-for-byte unchanged. The existing footer owns the resulting link.
+const footerMarker = '<a href="#pb-main">';
+if (!homeMarkup.includes(footerMarker)) throw new Error('RALLY home footer marker is missing.');
+const withAfterCourt = homeMarkup.replace(footerMarker,
+  '<a href="/after-court/">After court: art &amp; listening ↗</a>' + footerMarker);
 const html = shell.replace('__LEGACY_ANCHORS__', JSON.stringify(legacyAnchors))
-  .replace('__PICKLEBALL_HOME__', renderPickleballHome({
-    brand: 'rally', assetBase: '/images/pickleball-home',
-    rallyUrl: 'https://tez-rally.pages.dev', pointcastUrl: 'https://pointcast.xyz',
-  })).replace(/[ \t]+$/gm, '');
+  .replace('__PICKLEBALL_HOME__', withAfterCourt).replace(/[ \t]+$/gm, '');
 await writeFile(new URL('index.html', root), html);
 console.log(`Prerendered RALLY home in ${fileURLToPath(root)}; ${legacyAnchors.length} legacy anchors preserved.`);

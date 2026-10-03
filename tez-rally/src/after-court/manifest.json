@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "version": "1-181c160fbac1",
+  "modules": {
+    "data.js": "8ebb58c07dae825565501b41f870197afa99be386cd1fce59ccbbec00880e567",
+    "render.js": "107f6c5221c6d1336e1177253ad5530655d216935696272e5440128719973573",
+    "styles.css": "a617fde597c635b72942a89ac5012185b484cdd3a824171af8cac4374a6a55ec"
+  },
+  "assets": {
+    "memory.webp": {
+      "sha256": "0a15331d4a000e3f7a226a9214bb1716295d673fa29074c91cba96388be27422",
+      "bytes": 399900,
+      "width": 1254,
+      "height": 1254
+    },
+    "memory-640.webp": {
+      "sha256": "c2709b8c08efe4573237ef9c51acb35bde14625d59001fba96b3f9c46fe173d5",
+      "bytes": 109308,
+      "width": 640,
+      "height": 640
+    },
+    "gathering.webp": {
+      "sha256": "7834e4150d0b7993b6348a5fb5c5dee511a53e97ab089b189d7fb837ec2da38e",
+      "bytes": 530718,
+      "width": 1254,
+      "height": 1254
+    },
+    "gathering-640.webp": {
+      "sha256": "8a67c4fbd34546c5a9d93b73b2b75546d2c7bdd06eb776f3eb4fe7b74bc0ef0e",
+      "bytes": 134680,
+      "width": 640,
+      "height": 640
+    },
+    "confidence.webp": {
+      "sha256": "515f179b69bef3754adb0a8a33e22f180c9df3c26a791b30a43ca22278295721",
+      "bytes": 374220,
+      "width": 1254,
+      "height": 1254
+    },
+    "confidence-640.webp": {
+      "sha256": "ed8f4820157764292b5c7a7c070676f8c0c34ea26b4c0bd253a4451f920251f0",
+      "bytes": 101190,
+      "width": 640,
+      "height": 640
+    }
+  },
+  "canonicalSource": "RALLY src/after-court",
+  "mirrorSource": "PointCast src/lib/after-court",
+  "sharedFiles": [
+    "data.js",
+    "render.js",
+    "styles.css"
+  ],
+  "generation": "Original AI artwork generated with OpenAI on 2026-10-03; images are imagined scenes."
+}

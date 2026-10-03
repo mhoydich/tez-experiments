@@ -18,6 +18,7 @@ export default defineConfig({
       input: {
         home: fileURLToPath(new URL("./index.html", import.meta.url)),
         desk: fileURLToPath(new URL("./desk/index.html", import.meta.url)),
+        afterCourt: fileURLToPath(new URL("./after-court/index.html", import.meta.url)),
       },
     },
   },

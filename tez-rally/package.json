@@ -4,14 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "node scripts/build-pickleball-home.mjs",
+    "predev": "node scripts/build-pickleball-home.mjs && node scripts/build-after-court.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/build-pickleball-home.mjs",
+    "prebuild": "node scripts/build-pickleball-home.mjs && node scripts/build-after-court.mjs",
     "build": "vite build",
     "build:site": "node scripts/build-site.mjs",
     "test:home": "node scripts/test-home-routes.mjs",
     "deploy": "node scripts/deploy.js",
-    "smoke": "node scripts/smoke.js"
+    "smoke": "node scripts/smoke.js",
+    "test:after-court": "node scripts/test-after-court.mjs"
   },
   "dependencies": {
     "@airgap/beacon-sdk": "^4.3.1",

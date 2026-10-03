@@ -1,6 +1,7 @@
 // Public deployment configuration: these are public contract addresses,
 // never wallet keys. A generic Vite build still uses the local .env file.
 import './build-pickleball-home.mjs';
+import './build-after-court.mjs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
