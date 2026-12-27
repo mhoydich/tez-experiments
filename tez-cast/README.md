@@ -36,16 +36,17 @@ leave a sibling contract blank to hide its section.
 
 ## Put the page up
 
-Cloudflare Pages project `tez-cast`. The live page reads Tezos mainnet, so build it that way:
+Merging here doesn't change tez-cast.pages.dev. To put a commit live, set `commit` in
+`sister-sites/tez-cast.json` in [mhoydich/pointcast](https://github.com/mhoydich/pointcast/tree/main/sister-sites)
+and merge that. GitHub builds the commit with the settings in that file, tries it at a test address, checks it, and
+then puts it live. To go back, put the old commit back. The live page reads Tezos mainnet, and all four contract
+addresses it's built with are in that file.
 
-```
-VITE_NETWORK=mainnet VITE_CAST_ADDRESS=KT1NgPnaHLtZ2cNpb2hWGDxFH9fUCABaiaE1 npx vite build
-npx wrangler pages deploy dist --project-name tez-cast
-```
+To build it here: `VITE_NETWORK=mainnet VITE_CAST_ADDRESS=KT1NgPnaHLtZ2cNpb2hWGDxFH9fUCABaiaE1 npx vite build`. The
+other three addresses fill in stamps, nouns and postcards.
 
-The other three addresses in `.env.example` fill in stamps, nouns and postcards; set them too if
-they're in your `.env`. The words in `index.html` are the ones `main.js` draws, so search engines and
-AIs can read the page. Change them in both places.
+The words in `index.html` are the ones `main.js` draws, so search engines and AIs can read the page. Change them in
+both places.
 
 ## Deploy the contract
 

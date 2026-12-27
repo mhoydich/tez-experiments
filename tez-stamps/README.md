@@ -7,9 +7,12 @@
 2 "Shipped" (signed) — thumbnails are on-chain data URIs.
 
 **Live at [stampz.xyz](https://stampz.xyz)** — Cloudflare Pages project
-`stampz` (deploy: `npx vite build && npx wrangler pages deploy dist
---project-name stampz`). DNS: Namecheap ALIAS @ / CNAME www →
-stampz.pages.dev. Rebuild + redeploy after setting VITE_REGISTRY_ADDRESS.
+`stampz`. DNS: Namecheap ALIAS @ / CNAME www → stampz.pages.dev. Merging here
+doesn't change the site. To put a commit live, set `commit` in
+`sister-sites/stampz.json` in [mhoydich/pointcast](https://github.com/mhoydich/pointcast/tree/main/sister-sites)
+and merge that: GitHub builds it with the contract addresses in that file,
+tries it at a test address, checks it, and then puts it live. To go back, put
+the old commit back.
 
 Template #2 in the tez-experiments series. The verificational primitive:
 
