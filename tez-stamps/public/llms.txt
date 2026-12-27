@@ -1,0 +1,20 @@
+# stampz
+
+> Stamps on Tezos for things you did. They stay with the wallet that earned them.
+
+A stamp can't be bought, sold or moved. Connect a Tezos wallet, claim one of the open stamps, and your address has a passport: its stamps, a portrait you can mint from them, postcards, short notes, and a page of links you can share.
+
+## For programs
+
+- The registry, on Tezos mainnet: `KT1PT6DHgiH4dxhUS2Tj8dzaeNsc4ygy5nBo` (FA2; its `transfer` always fails).
+- The stamps so far: 0 First Steps (open), 1 Showed Up (open), 2 Shipped (needs a signature from whoever gives it out).
+- A wallet's stamps: https://api.tzkt.io/v1/tokens/balances?token.contract=KT1PT6DHgiH4dxhUS2Tj8dzaeNsc4ygy5nBo&account=ADDRESS&balance.gt=0
+- Views: `has_stamp(address, number)` and `stamp_count(address)`, so another contract can ask.
+- Claim an open one: call `claim_open` with its number. It costs the network's own fee and storage.
+- Somebody's page: https://www.stampz.xyz/?p=ADDRESS, or their .tez name in its place.
+
+## More
+
+- [The notes everybody's cast](https://www.stampz.xyz/?wire)
+- [The code, CC0](https://github.com/mhoydich/tez-experiments/tree/main/tez-stamps)
+- [tez-cast: a page for any Tezos wallet](https://tez-cast.pages.dev/)

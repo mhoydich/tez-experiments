@@ -1,0 +1,19 @@
+# tez-cast
+
+> A page for any Tezos wallet, and a place to post short notes that stay on Tezos for good.
+
+Paste a Tezos address and you get its page: its balance over time, how busy it's been, and its stamps, nouns, postcards and tokens. Connect your own wallet and you can also cast: a note, a link or a picture, up to 280 characters on the page. Nobody can edit a cast or take it down, including the people who made this.
+
+## For programs
+
+- The contract, on Tezos mainnet: `KT1NgPnaHLtZ2cNpb2hWGDxFH9fUCABaiaE1`. It has no admin.
+- Read the latest casts: https://api.tzkt.io/v1/contracts/KT1NgPnaHLtZ2cNpb2hWGDxFH9fUCABaiaE1/bigmaps/casts/keys?active=true&sort.desc=id&limit=30. Each one has `author`, `kind` (0 note, 1 link, 2 art), `body` (UTF-8 bytes, in hex) and `cast_at`.
+- Views: `cast_count()` is how many there are. `author_count(address)` is how many one address has made.
+- Post one: call `cast` with `{ kind: nat, body: bytes }`. It costs the network's own fee and storage. There's no taking it back, so leave out anything private.
+- A wallet's page: https://tez-cast.pages.dev/?a=ADDRESS
+
+## More
+
+- [The code, CC0](https://github.com/mhoydich/tez-experiments/tree/main/tez-cast)
+- [stampz: stamps for things you did, on the same wallet](https://www.stampz.xyz/)
+- [Shortwave on PointCast reads the same tower](https://pointcast.xyz/shortwave)
