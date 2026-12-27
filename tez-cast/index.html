@@ -7,6 +7,28 @@
     <meta name="description" content="A personal page for any Tezos wallet: balance, activity, stamps, nouns — and an on-chain broadcast tower. Cast something; it stays forever." />
     <meta property="og:title" content="tez-cast" />
     <meta property="og:description" content="Your wallet, broadcasting. On-chain personal pages + an append-only cast tower on Tezos." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tez-cast.pages.dev/" />
+    <meta property="og:image" content="https://tez-cast.pages.dev/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="your wallet, broadcasting. a page for every address. a transmitter for yours." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://tez-cast.pages.dev/" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "tez-cast",
+      "url": "https://tez-cast.pages.dev/",
+      "description": "A personal page for any Tezos wallet: balance, activity, stamps, nouns — and an on-chain broadcast tower.",
+      "applicationCategory": "SocialNetworkingApplication",
+      "operatingSystem": "Any browser",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "codeRepository": "https://github.com/mhoydich/tez-experiments/tree/main/tez-cast"
+    }
+    </script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 60' shape-rendering='crispEdges'%3E%3Crect width='160' height='60' fill='%23f2efe9'/%3E%3Crect x='10' y='10' width='60' height='40' fill='%23b3402a'/%3E%3Crect x='90' y='10' width='60' height='40' fill='%23b3402a'/%3E%3Crect x='70' y='25' width='20' height='10' fill='%23b3402a'/%3E%3Crect x='0' y='25' width='10' height='10' fill='%23b3402a'/%3E%3Crect x='20' y='20' width='20' height='20' fill='white'/%3E%3Crect x='40' y='20' width='20' height='20' fill='%23241f1c'/%3E%3Crect x='100' y='20' width='20' height='20' fill='white'/%3E%3Crect x='120' y='20' width='20' height='20' fill='%23241f1c'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +36,24 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <!-- The same words main.js draws, for anybody (or anything) reading without it. -->
+    <div id="app">
+      <nav><a class="wordmark" href="./"><span class="antenna">📡</span> TEZ—CAST</a></nav>
+      <div class="hero">
+        <p class="eyebrow">Broadcast tower · Tezos mainnet</p>
+        <h1>your wallet,<br/><em>broadcasting.</em></h1>
+        <p class="tagline">a page for every address. <em>a transmitter for yours.</em></p>
+        <p class="lede">Every Tezos address is already a story — balance, activity,
+        stamps, nouns. tez-cast gives it a page and a transmitter. Cast something;
+        it can never be taken down.</p>
+        <noscript><p class="lede">Looking up an address and reading the latest casts needs JavaScript.
+        The casts themselves are on Tezos, and <a href="/llms.txt">this page</a> says how to read them.</p></noscript>
+      </div>
+      <footer>tez-cast — an append-only broadcast tower on Tezos ·
+      CC0 · Michael Hoydich, El Segundo CA · sibling of
+      <a href="https://www.stampz.xyz">stampz.xyz</a></footer>
+    </div>
+    <script>if (/[?&]a=/.test(location.search)) document.getElementById("app").textContent = "";</script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

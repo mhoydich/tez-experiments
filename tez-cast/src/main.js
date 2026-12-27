@@ -122,7 +122,8 @@ const heatHTML = (buckets) => {
 // ---- views ----
 async function renderWire() {
   document.title = "tez-cast — your wallet, broadcasting";
-  app.innerHTML = navHTML() + `<div class="loading">TUNING THE WIRE</div>`;
+  // index.html already shows these words; leave them up until the casts are in
+  if (!app.querySelector(".hero")) app.innerHTML = navHTML() + `<div class="loading">TUNING THE WIRE</div>`;
   wireNav();
 
   const casts = await getCasts({ limit: 30 });

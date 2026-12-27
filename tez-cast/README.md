@@ -34,6 +34,19 @@ Reads are indexer-only (TzKT) — the Taquito/Beacon stack lazy-loads only
 when someone connects. Set addresses in `.env` (see `.env.example`);
 leave a sibling contract blank to hide its section.
 
+## Put the page up
+
+Cloudflare Pages project `tez-cast`. The live page reads Tezos mainnet, so build it that way:
+
+```
+VITE_NETWORK=mainnet VITE_CAST_ADDRESS=KT1NgPnaHLtZ2cNpb2hWGDxFH9fUCABaiaE1 npx vite build
+npx wrangler pages deploy dist --project-name tez-cast
+```
+
+The other three addresses in `.env.example` fill in stamps, nouns and postcards; set them too if
+they're in your `.env`. The words in `index.html` are the ones `main.js` draws, so search engines and
+AIs can read the page. Change them in both places.
+
 ## Deploy the contract
 
 ```
