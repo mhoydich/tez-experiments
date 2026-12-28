@@ -68,3 +68,9 @@ test("personal and public feed queries request only human kinds", async (t) => {
   assert.ok(calls.every((url) => url.searchParams.get("value.kind.in") === "0,1,2"));
   assert.equal(calls[1].searchParams.get("value.author"), "alice");
 });
+
+test("landing page loads the deferred PointCast visit counter and discloses it in the footer", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /<script src="https:\/\/pointcast\.xyz\/visits\.js" defer><\/script>/);
+  assert.match(html, /<footer>[\s\S]*cookie-free page counts[\s\S]*https:\/\/pointcast\.xyz\/privacy[\s\S]*<\/footer>/);
+});

@@ -62,6 +62,7 @@ footer p {
   letter-spacing: 0.1em; color: #6b6259;
   border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 2rem;
 }
+footer a { color: inherit; text-underline-offset: 0.16em; }
 
 /* ---------- profile area ---------- */
 .profile-bar {
