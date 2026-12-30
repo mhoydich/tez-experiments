@@ -6,7 +6,7 @@
 (LIGO 1.15.6). Types 0 "First Steps" (open), 1 "Showed Up" (open),
 2 "Shipped" (signed) — thumbnails are on-chain data URIs.
 
-**Live at [stampz.xyz](https://stampz.xyz)** — Cloudflare Pages project
+**Live at [www.stampz.xyz](https://www.stampz.xyz)** — Cloudflare Pages project
 `stampz`. DNS: Namecheap ALIAS @ / CNAME www → stampz.pages.dev. Merging here
 doesn't change the site. To put a commit live, set `commit` in
 `sister-sites/stampz.json` in [mhoydich/pointcast](https://github.com/mhoydich/pointcast/tree/main/sister-sites)

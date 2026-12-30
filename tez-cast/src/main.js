@@ -163,7 +163,7 @@ async function renderWire() {
 
     <footer>tez-cast — an append-only broadcast tower on Tezos ·
     CC0 · Michael Hoydich, El Segundo CA · sibling of
-    <a href="https://stampz.xyz">stampz.xyz</a></footer>`;
+    <a href="https://www.stampz.xyz/">stampz.xyz</a></footer>`;
 
   wireNav();
   const input = document.getElementById("lookup");
@@ -260,7 +260,7 @@ async function renderPage(addr) {
 
     ${stamps.length ? `
     <section>
-      <div class="section-title">Stamps <span class="sub">SOULBOUND · <a href="https://stampz.xyz" style="color:inherit">STAMPZ.XYZ</a></span></div>
+      <div class="section-title">Stamps <span class="sub">SOULBOUND · <a href="https://www.stampz.xyz/" style="color:inherit">STAMPZ.XYZ</a></span></div>
       <div class="shelf">${stamps.map((s) => `
         <div class="piece">
           ${s.thumb ? `<img src="${esc(s.thumb)}" alt=""/>` : ""}
@@ -300,7 +300,7 @@ async function renderPage(addr) {
 
     <footer>tez-cast — an append-only broadcast tower on Tezos ·
     CC0 · Michael Hoydich, El Segundo CA · sibling of
-    <a href="https://stampz.xyz">stampz.xyz</a></footer>`;
+    <a href="https://www.stampz.xyz/">stampz.xyz</a></footer>`;
 
   wireNav();
   document.getElementById("copy-addr")?.addEventListener("click", () =>
