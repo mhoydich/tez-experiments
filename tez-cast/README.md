@@ -17,7 +17,8 @@ delete, no edit — a broadcast tower, not a moderated feed.
 
 `contracts/cast.jsligo` — one entrypoint, two views:
 
-- `cast(kind, body)` — append a cast; body is raw utf8 bytes (emoji-safe),
+- `cast(kind, body)` — append a cast (on chain it's called `default`, because it's
+  the only entrypoint); body is raw utf8 bytes (emoji-safe),
   kind is a nat the site interprets (0 note, 1 link, 2 art)
 - `cast_count()` — total casts ever
 - `author_count(address)` — casts by one author, so other contracts can
