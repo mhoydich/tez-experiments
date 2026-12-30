@@ -4,7 +4,7 @@
 import {
   getAccount, getBalanceHistory, getActivity, getTokens,
   getCasts, getCastCount, getStamps, getNouns, getPostcards,
-  POSTCARD_BGS, NETWORK,
+  POSTCARD_BGS, NETWORK, NO_ANSWER,
 } from "./tz.js";
 
 const app = document.getElementById("app");
@@ -158,7 +158,7 @@ async function renderWire() {
     <section>
       <div class="section-title">The Wire <span class="sub">LATEST CASTS, ALL TOWERS</span></div>
       ${casts.length ? casts.map((c) => castItem(c)).join("")
-        : `<div class="empty">dead air — be the first to cast</div>`}
+        : `<div class="empty">${casts.missing ? NO_ANSWER : "dead air — be the first to cast"}</div>`}
     </section>
 
     <footer>tez-cast — an append-only broadcast tower on Tezos ·
@@ -255,7 +255,7 @@ async function renderPage(addr) {
         <div class="status" id="cast-status"></div>
       </div><br/>` : ""}
       ${casts.length ? casts.map((c) => castItem(c, { withAuthor: false })).join("")
-        : `<div class="empty">${mine ? "your tower is silent — cast the first" : "this tower is silent"}</div>`}
+        : `<div class="empty">${casts.missing ? NO_ANSWER : mine ? "your tower is silent — cast the first" : "this tower is silent"}</div>`}
     </section>
 
     ${stamps.length ? `

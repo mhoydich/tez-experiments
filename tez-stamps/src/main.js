@@ -7,7 +7,7 @@ import { loadStampTypes, walletHolds, loadNouns, recentPassports,
          loadPostcards, POSTCARD_BGS } from "./board.js";
 import { getCasts, getCast, getCastCount, topCasters, topStamped,
          getAccount, getBalanceHistory, getActivity, getRallyPlayer,
-         KINDS } from "./cast.js";
+         KINDS, NO_ANSWER } from "./cast.js";
 import { isAddress, isDomain, resolveDomain, pageLinks, pageIdentity,
          qrDataUrl, downloadVcard } from "./page.js";
 
@@ -140,7 +140,7 @@ async function renderLanding() {
   const casts = await getCasts({ limit: 8 });
   $("wire").innerHTML = casts.length
     ? casts.map((c) => castItemHTML(c)).join("")
-    : `<p class="noun-empty">Dead air — open your passport and cast the first.</p>`;
+    : `<p class="noun-empty">${casts.missing ? NO_ANSWER : "Dead air — open your passport and cast the first."}</p>`;
 
   // Lineage boards.
   const [stamped, casters] = await Promise.all([topStamped(5), topCasters(5)]);
@@ -561,7 +561,7 @@ async function renderTower(address, viewOnly) {
   $("composer").hidden = viewOnly;
   $("casts").innerHTML = casts.length
     ? casts.map((c) => castItemHTML(c, { withAuthor: false })).join("")
-    : `<p class="noun-empty">${viewOnly ? "This tower is silent." : "Your tower is silent — cast the first."}</p>`;
+    : `<p class="noun-empty">${casts.missing ? NO_ANSWER : viewOnly ? "This tower is silent." : "Your tower is silent — cast the first."}</p>`;
 }
 
 // ---------- send-a-postcard dialog ----------
@@ -676,17 +676,17 @@ async function renderWirePage() {
       <img src="https://noun-api.com/beta/pfp?name=${r.address}&size=68" alt="" loading="lazy"/>
       <span><span class="who">${short(r.address)}</span><br/>
       <span class="count-chip">${r.count} cast${r.count === 1 ? "" : "s"}</span></span>
-    </a>`).join("") : `<p class="noun-empty">No broadcasters yet.</p>`;
+    </a>`).join("") : `<p class="noun-empty">${casts.missing ? "" : "No broadcasters yet."}</p>`;
   $("wire-all").innerHTML = casts.length
     ? casts.map((c) => castItemHTML(c)).join("")
-    : `<p class="noun-empty">Dead air — open your passport and cast the first.</p>`;
+    : `<p class="noun-empty">${casts.missing ? NO_ANSWER : "Dead air — open your passport and cast the first."}</p>`;
 
   // A broadcast page should feel live: re-check quietly, redraw on news.
   const topId = casts[0]?.id ?? -1;
   clearInterval(wireTimer);
   wireTimer = setInterval(async () => {
     const fresh = await getCasts({ limit: 1 });
-    if ((fresh[0]?.id ?? -1) !== topId) renderWirePage();
+    if (!fresh.missing && (fresh[0]?.id ?? -1) !== topId) renderWirePage();
   }, 45000);
 }
 
