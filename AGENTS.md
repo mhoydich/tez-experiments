@@ -97,7 +97,7 @@ design spec bridging 02→03. tez-nouns/contracts/NOTES.md lists known gaps.
   unannotated tuple fields want positional keys ({9:..,10:..}) in
   storage objects. Fund testnet keys programmatically with
   `npx @tacoinfra/get-tez <addr> --amount 100 --network shadownet`.
-- tez-stamps frontend is LIVE at stampz.xyz (see tez-stamps/README).
+- tez-stamps frontend is LIVE at https://www.stampz.xyz (see tez-stamps/README).
 - tez-rally (06) deployed to Shadownet 2026-07-11 and smoke-tested end to
   end (two throwaway players: declare → report → countersign → Elo settles;
   scripts/smoke.js replays it). Frontend LIVE at tez-rally.pages.dev.

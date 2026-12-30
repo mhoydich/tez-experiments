@@ -82,6 +82,7 @@ export async function getTokens(addr, limit = 12) {
 // tower — e.g. pointcast-chain anchors (kind 3, binary pcc1 bodies) — are
 // filtered out of every feed here so they never render as garbled notes.
 export const HUMAN_KINDS = [0, 1, 2];
+export const NO_ANSWER = "the casts didn't load; they're still on Tezos, so try again in a minute";
 
 export async function getCasts({ author = null, limit = 30, kinds = HUMAN_KINDS } = {}) {
   if (!CAST) return [];
@@ -89,7 +90,9 @@ export async function getCasts({ author = null, limit = 30, kinds = HUMAN_KINDS 
   const rows = await j(
     `${INDEXER}/v1/contracts/${CAST}/bigmaps/casts/keys?active=true&sort.desc=id&limit=${limit}${q}`
   );
-  return (rows || []).map((r) => ({
+  // No answer from the indexer isn't the same as no casts, so the page can say which it is.
+  if (!rows) return Object.assign([], { missing: true });
+  return rows.map((r) => ({
     id: Number(r.key),
     author: r.value.author,
     kind: Number(r.value.kind),

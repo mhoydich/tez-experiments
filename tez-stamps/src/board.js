@@ -13,6 +13,7 @@ export async function loadStampTypes() {
   const res = await fetch(
     `${INDEXER}/v1/contracts/${REGISTRY}/bigmaps/types/keys?limit=200&active=true`
   );
+  if (!res.ok) throw new Error(`Indexer error ${res.status}`);
   const rows = await res.json();
   return rows.map((r) => {
     const md = r.value.metadata || {};
@@ -40,6 +41,7 @@ export async function recentPassports(limit = 6) {
   const res = await fetch(
     `${INDEXER}/v1/contracts/${REGISTRY}/bigmaps/ledger/keys?active=true&sort.desc=id&limit=24`
   );
+  if (!res.ok) throw new Error(`Indexer error ${res.status}`);
   const rows = await res.json();
   const seen = new Set();
   const out = [];

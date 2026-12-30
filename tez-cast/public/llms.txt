@@ -9,7 +9,7 @@ Paste a Tezos address and you get its page: its balance over time, how busy it's
 - The contract, on Tezos mainnet: `KT1NgPnaHLtZ2cNpb2hWGDxFH9fUCABaiaE1`. It has no admin.
 - Read the latest casts: https://api.tzkt.io/v1/contracts/KT1NgPnaHLtZ2cNpb2hWGDxFH9fUCABaiaE1/bigmaps/casts/keys?active=true&sort.desc=id&limit=30. Each one has `author`, `kind` (0 note, 1 link, 2 art), `body` (UTF-8 bytes, in hex) and `cast_at`.
 - Views: `cast_count()` is how many there are. `author_count(address)` is how many one address has made.
-- Post one: call `cast` with `{ kind: nat, body: bytes }`. It costs the network's own fee and storage. There's no taking it back, so leave out anything private.
+- Post one: call the contract's only entrypoint, `default`, with `{ kind: nat, body: bytes }`. It costs the network's own fee and storage. There's no taking it back, so leave out anything private.
 - A wallet's page: https://tez-cast.pages.dev/?a=ADDRESS
 
 ## More

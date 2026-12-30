@@ -7,7 +7,7 @@ import { loadStampTypes, walletHolds, loadNouns, recentPassports,
          loadPostcards, POSTCARD_BGS } from "./board.js";
 import { getCasts, getCast, getCastCount, topCasters, topStamped,
          getAccount, getBalanceHistory, getActivity, getRallyPlayer,
-         KINDS } from "./cast.js";
+         KINDS, NO_ANSWER } from "./cast.js";
 import { isAddress, isDomain, resolveDomain, pageLinks, pageIdentity,
          qrDataUrl, downloadVcard } from "./page.js";
 
@@ -107,51 +107,69 @@ async function renderLanding() {
   ).join("") + `<li><span class="count-chip">all CC0 · no admin on the tower ·
     standalone reader at</span> <a href="https://tez-cast.pages.dev" target="_blank" rel="noopener">tez-cast.pages.dev</a></li>`;
 
-  const types = await loadStampTypes();
-  const board = $("board");
-  board.innerHTML = "";
-  for (const t of types) {
-    const li = document.createElement("li");
-    li.className = "stamp held";
-    li.innerHTML = `${t.thumb ? `<img src="${t.thumb}" alt="${t.name}" loading="lazy" />` : ""}
-      <div><strong>${t.name}</strong><span>${t.description}</span>
-      <span class="count">${t.total} issued · ${t.gate} gate</span></div>`;
-    board.appendChild(li);
+  try {
+    const types = await loadStampTypes();
+    if (types.length) {
+      const board = $("board");
+      board.innerHTML = "";
+      for (const t of types) {
+        const li = document.createElement("li");
+        li.className = "stamp held";
+        li.innerHTML = `${t.thumb ? `<img src="${t.thumb}" alt="${t.name}" loading="lazy" />` : ""}
+          <div><strong>${t.name}</strong><span>${t.description}</span>
+          <span class="count">${t.total} issued · ${t.gate} gate</span></div>`;
+        board.appendChild(li);
+      }
+    }
+  } catch {
+    // Keep the static fallback stamp cards visible when the indexer does not answer.
   }
 
-  const recent = await recentPassports(6);
-  const ul = $("recent");
-  ul.innerHTML = recent.length ? "" : "<li>Nobody yet — be the first.</li>";
-  for (const a of recent) {
-    const li = document.createElement("li");
-    li.innerHTML = `<a href="/?view=${a}">${short(a)}</a>`;
-    ul.appendChild(li);
+  try {
+    const recent = await recentPassports(6);
+    const ul = $("recent");
+    ul.innerHTML = recent.length ? "" : "<li>Nobody yet — be the first.</li>";
+    for (const a of recent) {
+      const li = document.createElement("li");
+      li.innerHTML = `<a href="/?view=${a}">${short(a)}</a>`;
+      ul.appendChild(li);
+    }
+  } catch {
+    $("recent").innerHTML = "";
   }
 
-  const latest = await loadNouns(null, 1);
-  if (latest.length) {
-    $("latest-noun").innerHTML = `
-      <figure class="noun-card">${latest[0].svg}
-        <figcaption>${latest[0].name} · <a href="/?view=${latest[0].owner}">${short(latest[0].owner)}</a></figcaption>
-      </figure>`;
+  try {
+    const latest = await loadNouns(null, 1);
+    if (latest.length) {
+      $("latest-noun").innerHTML = `
+        <figure class="noun-card">${latest[0].svg}
+          <figcaption>${latest[0].name} · <a href="/?view=${latest[0].owner}">${short(latest[0].owner)}</a></figcaption>
+        </figure>`;
+    }
+  } catch {
+    // Ignore noun preview failure during an indexer outage.
   }
 
   // The wire — latest casts across every tower.
   const casts = await getCasts({ limit: 8 });
   $("wire").innerHTML = casts.length
     ? casts.map((c) => castItemHTML(c)).join("")
-    : `<p class="noun-empty">Dead air — open your passport and cast the first.</p>`;
+    : `<p class="noun-empty">${casts.missing ? NO_ANSWER : "Dead air — open your passport and cast the first."}</p>`;
 
   // Lineage boards.
-  const [stamped, casters] = await Promise.all([topStamped(5), topCasters(5)]);
-  $("top-stamped").innerHTML = stamped.length ? "" : "<li>Nobody yet.</li>";
+  const [stampedRes, casters] = await Promise.all([
+    topStamped(5).then((rows) => ({ ok: true, rows }), () => ({ ok: false, rows: [] })),
+    topCasters(5),
+  ]);
+  const stamped = stampedRes.rows;
+  $("top-stamped").innerHTML = stamped.length ? "" : stampedRes.ok ? "<li>Nobody yet.</li>" : "";
   for (const r of stamped) {
     const li = document.createElement("li");
     li.innerHTML = `<a href="/?view=${r.address}">${short(r.address)}</a>
       <span class="count-chip">· ${r.count} stamp${r.count === 1 ? "" : "s"}</span>`;
     $("top-stamped").appendChild(li);
   }
-  $("top-casters").innerHTML = casters.length ? "" : "<li>All towers silent.</li>";
+  $("top-casters").innerHTML = casters.length ? "" : casts.missing ? "" : "<li>All towers silent.</li>";
   for (const r of casters) {
     const li = document.createElement("li");
     li.innerHTML = `<a href="/?view=${r.address}">${short(r.address)}</a>
@@ -561,7 +579,7 @@ async function renderTower(address, viewOnly) {
   $("composer").hidden = viewOnly;
   $("casts").innerHTML = casts.length
     ? casts.map((c) => castItemHTML(c, { withAuthor: false })).join("")
-    : `<p class="noun-empty">${viewOnly ? "This tower is silent." : "Your tower is silent — cast the first."}</p>`;
+    : `<p class="noun-empty">${casts.missing ? NO_ANSWER : viewOnly ? "This tower is silent." : "Your tower is silent — cast the first."}</p>`;
 }
 
 // ---------- send-a-postcard dialog ----------
@@ -676,17 +694,17 @@ async function renderWirePage() {
       <img src="https://noun-api.com/beta/pfp?name=${r.address}&size=68" alt="" loading="lazy"/>
       <span><span class="who">${short(r.address)}</span><br/>
       <span class="count-chip">${r.count} cast${r.count === 1 ? "" : "s"}</span></span>
-    </a>`).join("") : `<p class="noun-empty">No broadcasters yet.</p>`;
+    </a>`).join("") : (casts.missing ? "" : `<p class="noun-empty">No broadcasters yet.</p>`);
   $("wire-all").innerHTML = casts.length
     ? casts.map((c) => castItemHTML(c)).join("")
-    : `<p class="noun-empty">Dead air — open your passport and cast the first.</p>`;
+    : `<p class="noun-empty">${casts.missing ? NO_ANSWER : "Dead air — open your passport and cast the first."}</p>`;
 
   // A broadcast page should feel live: re-check quietly, redraw on news.
   const topId = casts[0]?.id ?? -1;
   clearInterval(wireTimer);
   wireTimer = setInterval(async () => {
     const fresh = await getCasts({ limit: 1 });
-    if ((fresh[0]?.id ?? -1) !== topId) renderWirePage();
+    if (!fresh.missing && (fresh[0]?.id ?? -1) !== topId) renderWirePage();
   }, 45000);
 }
 

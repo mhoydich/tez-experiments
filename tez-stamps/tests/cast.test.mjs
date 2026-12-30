@@ -74,3 +74,14 @@ test("landing page loads the deferred PointCast visit counter and discloses it i
   assert.match(html, /<script src="https:\/\/pointcast\.xyz\/visits\.js" defer><\/script>/);
   assert.match(html, /<footer>[\s\S]*cookie-free page counts[\s\S]*https:\/\/pointcast\.xyz\/privacy[\s\S]*<\/footer>/);
 });
+
+test("casts that didn't load are marked, so the page doesn't call it dead air", async (t) => {
+  let answer = { ok: false };
+  t.mock.method(globalThis, "fetch", async () => answer);
+  const { getCasts } = await loadCast();
+  const lost = await getCasts();
+  assert.equal(lost.length, 0);
+  assert.equal(lost.missing, true);
+  answer = { ok: true, json: async () => [] };
+  assert.equal((await getCasts()).missing, undefined);
+});

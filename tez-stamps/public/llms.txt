@@ -7,8 +7,8 @@ A stamp can't be bought, sold or moved. Connect a Tezos wallet, claim one of the
 ## For programs
 
 - The registry, on Tezos mainnet: `KT1PT6DHgiH4dxhUS2Tj8dzaeNsc4ygy5nBo` (FA2; its `transfer` always fails).
-- The stamps so far: 0 First Steps (open), 1 Showed Up (open), 2 Shipped (needs a signature from whoever gives it out).
-- A wallet's stamps: https://api.tzkt.io/v1/tokens/balances?token.contract=KT1PT6DHgiH4dxhUS2Tj8dzaeNsc4ygy5nBo&account=ADDRESS&balance.gt=0
+- The stamps so far: 0 First Steps, for finishing onboarding (open). 1 Showed Up, for being there (open). 2 Shipped, for building a thing and pushing it out (needs a signature from whoever gives it out).
+- A wallet's stamps: https://api.tzkt.io/v1/contracts/KT1PT6DHgiH4dxhUS2Tj8dzaeNsc4ygy5nBo/bigmaps/ledger/keys?key.address=ADDRESS&active=true&select=key gives one row for each stamp, with its number in `nat`. An empty list means none.
 - Views: `has_stamp(address, number)` and `stamp_count(address)`, so another contract can ask.
 - Claim an open one: call `claim_open` with its number. It costs the network's own fee and storage.
 - Somebody's page: https://www.stampz.xyz/?p=ADDRESS, or their .tez name in its place.

@@ -4,7 +4,7 @@
 import {
   getAccount, getBalanceHistory, getActivity, getTokens,
   getCasts, getCastCount, getStamps, getNouns, getPostcards,
-  POSTCARD_BGS, NETWORK,
+  POSTCARD_BGS, NETWORK, NO_ANSWER,
 } from "./tz.js";
 
 const app = document.getElementById("app");
@@ -158,12 +158,12 @@ async function renderWire() {
     <section>
       <div class="section-title">The Wire <span class="sub">LATEST CASTS, ALL TOWERS</span></div>
       ${casts.length ? casts.map((c) => castItem(c)).join("")
-        : `<div class="empty">dead air — be the first to cast</div>`}
+        : `<div class="empty">${casts.missing ? NO_ANSWER : "dead air — be the first to cast"}</div>`}
     </section>
 
     <footer>tez-cast — an append-only broadcast tower on Tezos ·
     CC0 · Michael Hoydich, El Segundo CA · sibling of
-    <a href="https://stampz.xyz">stampz.xyz</a></footer>`;
+    <a href="https://www.stampz.xyz/">stampz.xyz</a></footer>`;
 
   wireNav();
   const input = document.getElementById("lookup");
@@ -255,12 +255,12 @@ async function renderPage(addr) {
         <div class="status" id="cast-status"></div>
       </div><br/>` : ""}
       ${casts.length ? casts.map((c) => castItem(c, { withAuthor: false })).join("")
-        : `<div class="empty">${mine ? "your tower is silent — cast the first" : "this tower is silent"}</div>`}
+        : `<div class="empty">${casts.missing ? NO_ANSWER : mine ? "your tower is silent — cast the first" : "this tower is silent"}</div>`}
     </section>
 
     ${stamps.length ? `
     <section>
-      <div class="section-title">Stamps <span class="sub">SOULBOUND · <a href="https://stampz.xyz" style="color:inherit">STAMPZ.XYZ</a></span></div>
+      <div class="section-title">Stamps <span class="sub">SOULBOUND · <a href="https://www.stampz.xyz/" style="color:inherit">STAMPZ.XYZ</a></span></div>
       <div class="shelf">${stamps.map((s) => `
         <div class="piece">
           ${s.thumb ? `<img src="${esc(s.thumb)}" alt=""/>` : ""}
@@ -300,7 +300,7 @@ async function renderPage(addr) {
 
     <footer>tez-cast — an append-only broadcast tower on Tezos ·
     CC0 · Michael Hoydich, El Segundo CA · sibling of
-    <a href="https://stampz.xyz">stampz.xyz</a></footer>`;
+    <a href="https://www.stampz.xyz/">stampz.xyz</a></footer>`;
 
   wireNav();
   document.getElementById("copy-addr")?.addEventListener("click", () =>
