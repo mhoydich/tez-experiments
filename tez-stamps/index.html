@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>stampz — proof you showed up</title>
+  <title>stampz — proof you showed up, on Tezos</title>
   <meta name="description" content="Soulbound stamps on Tezos: earned by doing, bound to your wallet, readable by any app. Your wallet is your passport." />
-  <meta property="og:title" content="stampz — proof you showed up" />
+  <meta property="og:title" content="stampz — proof you showed up, on Tezos" />
   <meta property="og:description" content="Soulbound stamps on Tezos. Earn stamps, grow your passport, mint the portrait." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://www.stampz.xyz/og.jpg" />
@@ -15,6 +15,8 @@
   <meta property="og:url" content="https://www.stampz.xyz/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://www.stampz.xyz/" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="describedby" type="text/plain" title="How to read stamps and casts" href="/llms.txt" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,7 +28,7 @@
     "operatingSystem": "Any browser",
     "isAccessibleForFree": true,
     "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "codeRepository": "https://github.com/mhoydich/tez-experiments/tree/main/tez-stamps"
+    "creator": { "@type": "Person", "name": "Michael Hoydich" }
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,12 +39,14 @@
 <body>
   <aside id="wallet-dash" class="wallet-dash" hidden aria-label="wallet session"></aside>
   <main class="office">
-    <p class="eyebrow">tez-stamps · template 02</p>
+    <p class="eyebrow">Passport office · Tezos mainnet</p>
     <h1 class="wordmark">stampz</h1>
     <p class="tagline">Proof you <em>showed up.</em></p>
     <p class="lede">Every stamp here is a soulbound token — earned by doing,
        bound to your wallet, readable by any app. Collect them, mint your
        portrait, mail it to a friend.</p>
+    <noscript><p class="lede">Opening a passport and reading the wire need JavaScript. The stamps and
+       casts themselves are on Tezos, and <a href="/llms.txt">this page</a> says how to read them.</p></noscript>
 
     <div id="welcome-back" class="welcome-back" hidden>
       <p>Welcome back, <span id="wb-address" class="mono-inline"></span>.</p>
@@ -59,7 +63,15 @@
       </div>
 
       <h2 class="section-label">Now stamping</h2>
-      <ul id="board" class="stamp-grid" aria-label="Available stamps"></ul>
+      <!-- The stamps as they are on Tezos, for anybody (or anything) reading without main.js, which draws them again with live counts. -->
+      <ul id="board" class="stamp-grid" aria-label="Available stamps">
+        <li class="stamp held"><div><strong>First Steps</strong><span>Completed onboarding - your passport exists.</span>
+          <span class="count">open gate</span></div></li>
+        <li class="stamp held"><div><strong>Showed Up</strong><span>Was present. That's the whole thing.</span>
+          <span class="count">open gate</span></div></li>
+        <li class="stamp held"><div><strong>Shipped</strong><span>Built a thing and pushed it out.</span>
+          <span class="count">signed gate</span></div></li>
+      </ul>
       <div class="landing-cols">
         <div>
           <h2 class="section-label">Recent passports</h2>
@@ -298,7 +310,7 @@
     </dialog>
 
     <p id="status" class="status" role="status"></p>
-    <footer><p>Mainnet · CC0 · reads/writes the stamps registry contract · cookie-free page counts via <a href="https://pointcast.xyz/privacy" target="_blank" rel="noopener">PointCast</a> (honors DNT/GPC)</p></footer>
+    <footer><p>Michael Hoydich, El Segundo CA · Mainnet · CC0 · reads/writes the stamps registry contract · cookie-free page counts via <a href="https://pointcast.xyz/privacy" target="_blank" rel="noopener">PointCast</a> (honors DNT/GPC)</p></footer>
   </main>
   <script type="module" src="/src/main.js"></script>
   <script src="https://pointcast.xyz/visits.js" defer></script>
